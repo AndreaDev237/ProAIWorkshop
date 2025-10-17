@@ -1,0 +1,339 @@
+{
+  "info": {
+    "name": "E-commerce Purchase Prediction API",
+    "description": "Collection completa per testare l'API di predizione propensione acquisto",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health & Info",
+      "item": [
+        {
+          "name": "Home",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Model Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/model/info",
+              "host": ["{{base_url}}"],
+              "path": ["model", "info"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Predizioni Valide",
+      "item": [
+        {
+          "name": "Cliente Alto Valore",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visit_frequency\": 15,\n  \"abandoned_carts\": 1,\n  \"days_since_last_visit\": 2,\n  \"total_spent\": 350.75,\n  \"product_views\": 25,\n  \"is_mobile\": 0,\n  \"newsletter_subscriber\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": ["{{base_url}}"],
+              "path": ["predict"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cliente Basso Coinvolgimento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visit_frequency\": 2,\n  \"abandoned_carts\": 5,\n  \"days_since_last_visit\": 45,\n  \"total_spent\": 25.00,\n  \"product_views\": 3,\n  \"is_mobile\": 1,\n  \"newsletter_subscriber\": 0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": ["{{base_url}}"],
+              "path": ["predict"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cliente Nuovo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visit_frequency\": 1,\n  \"abandoned_carts\": 0,\n  \"days_since_last_visit\": 0,\n  \"total_spent\": 0.0,\n  \"product_views\": 10,\n  \"is_mobile\": 1,\n  \"newsletter_subscriber\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": ["{{base_url}}"],
+              "path": ["predict"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Test Errori",
+      "item": [
+        {
+          "name": "Campo Mancante",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visit_frequency\": 5,\n  \"abandoned_carts\": 2,\n  \"total_spent\": 150.50,\n  \"product_views\": 15,\n  \"is_mobile\": 1,\n  \"newsletter_subscriber\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": ["{{base_url}}"],
+              "path": ["predict"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Tipo Dato Sbagliato",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visit_frequency\": \"cinque\",\n  \"abandoned_carts\": 2,\n  \"days_since_last_visit\": 3,\n  \"total_spent\": 150.50,\n  \"product_views\": 15,\n  \"is_mobile\": 1,\n  \"newsletter_subscriber\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": ["{{base_url}}"],
+              "path": ["predict"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Valore Negativo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visit_frequency\": -5,\n  \"abandoned_carts\": 2,\n  \"days_since_last_visit\": 3,\n  \"total_spent\": 150.50,\n  \"product_views\": 15,\n  \"is_mobile\": 1,\n  \"newsletter_subscriber\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": ["{{base_url}}"],
+              "path": ["predict"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Valore Fuori Range",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visit_frequency\": 10000,\n  \"abandoned_carts\": 2,\n  \"days_since_last_visit\": 3,\n  \"total_spent\": 150.50,\n  \"product_views\": 15,\n  \"is_mobile\": 1,\n  \"newsletter_subscriber\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": ["{{base_url}}"],
+              "path": ["predict"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Boolean Invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visit_frequency\": 5,\n  \"abandoned_carts\": 2,\n  \"days_since_last_visit\": 3,\n  \"total_spent\": 150.50,\n  \"product_views\": 15,\n  \"is_mobile\": 5,\n  \"newsletter_subscriber\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": ["{{base_url}}"],
+              "path": ["predict"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Inconsistenza Logica",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visit_frequency\": 0,\n  \"abandoned_carts\": 5,\n  \"days_since_last_visit\": 10,\n  \"total_spent\": 0.0,\n  \"product_views\": 0,\n  \"is_mobile\": 1,\n  \"newsletter_subscriber\": 0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": ["{{base_url}}"],
+              "path": ["predict"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SQL Injection Attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visit_frequency\": \"5; DROP TABLE users;--\",\n  \"abandoned_carts\": 2,\n  \"days_since_last_visit\": 3,\n  \"total_spent\": 150.50,\n  \"product_views\": 15,\n  \"is_mobile\": 1,\n  \"newsletter_subscriber\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": ["{{base_url}}"],
+              "path": ["predict"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Batch Predictions",
+      "item": [
+        {
+          "name": "Batch Valido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"visit_frequency\": 15,\n    \"abandoned_carts\": 1,\n    \"days_since_last_visit\": 2,\n    \"total_spent\": 350.75,\n    \"product_views\": 25,\n    \"is_mobile\": 0,\n    \"newsletter_subscriber\": 1\n  },\n  {\n    \"visit_frequency\": 2,\n    \"abandoned_carts\": 5,\n    \"days_since_last_visit\": 45,\n    \"total_spent\": 25.00,\n    \"product_views\": 3,\n    \"is_mobile\": 1,\n    \"newsletter_subscriber\": 0\n  }\n]"
+            },
+            "url": {
+              "raw": "{{base_url}}/predict/batch",
+              "host": ["{{base_url}}"],
+              "path": ["predict", "batch"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Batch Troppo Grande",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\"visit_frequency\": 5, \"abandoned_carts\": 2, \"days_since_last_visit\": 3, \"total_spent\": 150.50, \"product_views\": 15, \"is_mobile\": 1, \"newsletter_subscriber\": 1},\n  {\"visit_frequency\": 5, \"abandoned_carts\": 2, \"days_since_last_visit\": 3, \"total_spent\": 150.50, \"product_views\": 15, \"is_mobile\": 1, \"newsletter_subscriber\": 1}\n]"
+            },
+            "url": {
+              "raw": "{{base_url}}/predict/batch",
+              "host": ["{{base_url}}"],
+              "path": ["predict", "batch"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}
