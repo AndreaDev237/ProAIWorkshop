@@ -927,17 +927,11 @@ Questo è materiale didattico per workshop. Per suggerimenti o miglioramenti, co
 
 ## 📄 Licenza
 
-Materiale didattico © 2024 ProfessionAI - Uso educativo
+Materiale didattico © 2025 ProfessionAI - Uso educativo
 
 ---
 
-## 📧 Supporto
-
-Per domande sul workshop: workshop@professionai.it
-
----
-
-**Ultima modifica**: Ottobre 2024  
+**Ultima modifica**: Novembre 2025 
 **Versione API**: 1.0.0  
 **Python**: 3.9+  
 **Flask**: 2.3.0
