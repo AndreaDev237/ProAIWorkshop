@@ -1,0 +1,11 @@
+# requirements.txt
+# Fissare le versioni è una best practice fondamentale per evitare
+# che l'applicazione smetta di funzionare in futuro a causa di aggiornamenti.
+
+Flask==3.1.2
+waitress==3.0.0
+gunicorn==23.0.0
+scikit-learn==1.7
+numpy==2.3.0
+joblib==1.4.2
+requests==2.31.0
